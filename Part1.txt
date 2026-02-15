@@ -1,0 +1,60 @@
+1.
+const express = require('express');
+const app = express();
+
+app.get('/api/status', (req, res) => {
+  res.status(200).json({ status: "OK" });
+});
+
+2.
+SELECT 
+    u.name, 
+    u.registration_date, 
+    SUM(p.amount) AS total_spent
+FROM users u
+JOIN purchases p ON u.id = p.user_id
+WHERE u.age > 25 
+  AND u.status = 'active'
+GROUP BY u.id, u.name, u.registration_date
+ORDER BY u.registration_date DESC;
+
+3.
+Unit Test ทดสอบฟังก์ชันย่อยแยกกัน , Integration Test ทดสอบการทำงานร่วมกันของหลายโมดูลเพื่อให้มั่นใจว่าระบบเชื่อมต่อกันได้ถูกต้อง
+
+4.
+ใช้ระบุไฟล์ที่ไม่ต้องการให้ Git ติดตาม เช่น .env ที่เก็บความลับ หรือ node_modules ที่มีขนาดใหญ่เกินจำเป็น
+
+5.
+git fetch เพียงแค่ดาวน์โหลดการอัปเดตจากเครื่องแม่ข่าย แต่ git pull จะดาวน์โหลดพร้อมรวมโค้ดเข้ากับงานปัจจุบันทันที
+
+6.
+FUNCTION reverseString(str):
+    reversedStr = ""
+    FOR i FROM length(str) - 1 DOWN TO 0:
+        reversedStr = reversedStr + str[i]
+    RETURN reversedStr
+เพราะต้องวนลูปประมวลผลตัวอักษรทีละตัวตามจำนวนความยาวของข้อความทั้งหมด
+
+7.
+FUNCTION findDuplicates(arr):
+    seen = NEW HashMap()
+    duplicates = []
+    FOR x IN arr:
+        IF seen.has(x):
+            duplicates.add(x)
+        ELSE:
+            seen.set(x, true)
+    RETURN duplicates
+Hash Table ช่วยให้ค้นหาและจัดเก็บข้อมูลได้รวดเร็ว ทำให้เช็คค่าซ้ำได้โดยไม่ต้องวนลูปซ้อนลูป
+
+8.
+วนลูปตรวจสอบตัวเลขทีละตัว หากหารสองแล้วเหลือเศษหนึ่งให้นำไปบวกสะสมไว้ในตัวแปรผลรวมจนครบทุกตัว
+
+9.
+ใช้ Trie เพราะเก็บข้อมูลตามลำดับตัวอักษร ทำให้ค้นหาคำที่ขึ้นต้นด้วยข้อความเดียวกันได้อย่างรวดเร็วและมีประสิทธิภาพสูง
+
+10.
+ข้อมูลไม่ถูกเข้ารหัส ทำให้เสี่ยงต่อการถูกดักฟังหรือขโมยข้อมูลสำคัญระหว่างการส่งผ่านเครือข่ายได้ง่าย
+
+11.
+GET ใช้ดึงข้อมูลผ่าน URL ส่วน POST ใช้ส่งข้อมูลผ่าน Body เพื่อสร้างหรือแก้ไขข้อมูล ซึ่งปลอดภัยกว่าสำหรับข้อมูลสำคัญ
